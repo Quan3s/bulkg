@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gmail Checker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGradient" x1="4" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#7d8bff"/>
+              <stop offset="1" stop-color="#a06bff"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="34" height="34" rx="10" fill="url(#logoGradient)"/>
+          <rect x="8.5" y="11" width="19" height="14" rx="2.5" stroke="#0a0d14" stroke-width="2"/>
+          <path d="M9.5 12.5 18 18.4l8.5-5.9" stroke="#0a0d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="26.5" cy="25" r="5.2" fill="#0a0d14"/>
+          <path d="m24.3 25 1.6 1.6 2.7-3" stroke="#3ddc97" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Gmail Checker</h1>
+        <p>SMTP recipient verification · proxy rotation · live API</p>
+      </div>
+    </div>
+    <div class="health" title="API health">
+      <span id="healthDot" class="dot"></span>
+      <span id="healthText">checking api…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <h2>Targets</h2>
+        <span id="emailCount" class="muted">0 addresses</span>
+      </div>
+      <textarea id="emails" spellcheck="false" autocomplete="off" placeholder="one address per line&#10;name@gmail.com&#10;other@googlemail.com"></textarea>
+
+      <div class="panel-head spaced">
+        <h2>Proxies <span class="optional">optional</span></h2>
+        <span id="proxyCount" class="muted">direct</span>
+      </div>
+      <textarea id="proxies" class="short" spellcheck="false" autocomplete="off" placeholder="socks5://user:pass@host:port&#10;http://host:port&#10;host:port:user:pass"></textarea>
+
+      <div class="options">
+        <label>
+          Workers
+          <input id="concurrency" type="number" min="1" max="64" placeholder="auto" inputmode="numeric">
+        </label>
+        <label>
+          Retries
+          <input id="retries" type="number" min="0" max="5" value="2" inputmode="numeric">
+        </label>
+        <label>
+          Timeout ms
+          <input id="timeout" type="number" min="3000" max="60000" step="1000" value="15000" inputmode="numeric">
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="startBtn" class="primary">Start check</button>
+        <button id="cancelBtn" class="ghost" disabled>Cancel</button>
+        <button id="clearBtn" class="ghost">Clear</button>
+      </div>
+
+      <p class="hint">Recipient verification only — the session quits before DATA, so no message is sent. Gmail MX rate-limits by IP; add proxies for volume.</p>
+    </section>
+
+    <section class="panel results-panel">
+      <div class="results-top">
+        <div id="stats" class="stat-chips"></div>
+        <div class="result-actions">
+          <button id="exportCsv" class="ghost small" disabled>CSV</button>
+          <button id="exportJson" class="ghost small" disabled>JSON</button>
+        </div>
+      </div>
+
+      <div class="progress"><div id="progressBar"></div></div>
+
+      <div class="job-line">
+        <span id="jobStatus" class="job-status">idle</span>
+        <span id="jobMeta" class="muted"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table id="resultsTable">
+          <thead>
+            <tr>
+              <th class="col-idx">#</th>
+              <th class="col-email">Email</th>
+              <th class="col-status">Status</th>
+              <th class="col-code">Code</th>
+              <th class="col-resp">Response</th>
+              <th class="col-route">Route</th>
+              <th class="col-ms">ms</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+        <div id="emptyState" class="empty">No results yet. Paste addresses and start a check.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>API</span>
+    <code>POST /api/check</code>
+    <code>GET /api/job/:id</code>
+    <code>GET /api/job/:id/stream</code>
+    <code>GET /api/check?email=…</code>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+*.log
+.DS_Store
+
+# local material that must never be committed
+proxies.txt
+proxy*.txt
+*.proxies.txt
+results*.csv
+results*.json
+.env
+.env.*

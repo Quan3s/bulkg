@@ -1,0 +1,36 @@
+{
+  "name": "gmail-checker",
+  "version": "1.0.0",
+  "description": "Browserless Gmail/email account checker over SMTP with proxy rotation, JSON API and a live web UI",
+  "type": "module",
+  "main": "server.js",
+  "author": "Quan3s",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Quan3s/bulkg.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Quan3s/bulkg/issues"
+  },
+  "homepage": "https://github.com/Quan3s/bulkg#readme",
+  "bin": {
+    "gmail-checker": "cli.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "cli": "node cli.js",
+    "check25": "node tools/check25.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "gmail",
+    "email-verifier",
+    "smtp",
+    "account-checker",
+    "proxy"
+  ],
+  "license": "MIT"
+}
